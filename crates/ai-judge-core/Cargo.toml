@@ -1,0 +1,12 @@
+[package]
+name = "ai-judge-core"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "AI judgment optimization core: cost/quota dashboard, offline queue, model health checks with circuit breaker, and TTL batch cache (no keys, local-first)"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true

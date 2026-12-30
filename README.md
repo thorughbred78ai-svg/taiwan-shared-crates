@@ -12,6 +12,7 @@ Shared MIT Rust workspace extracted from the Taiwan public service suite (Batch 
 | `security-gateway` | SHA-256 hashed `ApiKeys` (constant-time comparison), token-bucket `RateLimiter`, ring-buffer `AuditLog` | — |
 | `geotrust` | `sha256_hex`, `DatasetManifest`, provenance hash chain verification (`verify_chain`) | — |
 | `tw-data-utils` | CSV escaping/parsing (BOM & quote handling), civil date conversion (UTC/UTC+8), `url_encode`, `xml_escape`, safe `curl -K -` stdin fetcher with retry | `curl-async` (`tokio`) |
+| `ai-judge-core` | AI judgment optimization (Batch 3): cost/quota dashboard, offline queue with backoff/dead-letter, model health checks + circuit breaker, TTL/LRU batch cache; unknown quota/price/health = cannot judge, never faked ok | — |
 
 ## Verification
 
@@ -24,6 +25,9 @@ cargo clippy --workspace --all-targets --all-features -- -D warnings
 ## Notes
 
 - None of the 48 other repositories were modified in Batch 0.
+- Batch 3 added `ai-judge-core` (cost/quota dashboard, offline queue,
+  model health checks, batch cache) with zero new dependencies;
+  no other repository was modified. See `SECURITY.md` / `PRIVACY.md`.
 - `security-gateway` and `geotrust` are extracted for opt-in use only.
 - Termux targets (`taoyuan-inspection-termux`) should keep default features without `mimalloc` or socket activation.
 - Once verified in pilot migrations (Batch 1), publish this directory as its own git repository and pin downstream repos via `git = "...", tag = "v0.1.0"`.

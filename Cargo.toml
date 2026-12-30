@@ -6,6 +6,7 @@ members = [
     "crates/security-gateway",
     "crates/geotrust",
     "crates/tw-data-utils",
+    "crates/ai-judge-core",
 ]
 
 [workspace.package]
