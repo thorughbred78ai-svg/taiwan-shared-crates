@@ -9,6 +9,7 @@ members = [
     "crates/ai-judge-core",
     "crates/ai-router",
     "crates/ai-guardrails",
+    "crates/geo-formats",
 ]
 
 [workspace.package]

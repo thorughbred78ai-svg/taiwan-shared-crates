@@ -1,0 +1,10 @@
+[package]
+name = "geo-formats"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "STAC 1.0 catalog/collection/item builders, MVT 2.1 vector tiles, GeoParquet 1.1 (WKB) writer, 3D Tiles 1.1 tileset + GLB points; cannot_judge for unknowns, not certified / STAC/MVT/GeoParquet/3D Tiles 最小完整實作，未知標示 cannot_judge，未認證"
+
+[dependencies]
+serde_json.workspace = true

@@ -6,9 +6,11 @@ Shared MIT Rust workspace extracted from the Taiwan public service suite.
 ## Crates
 
 | Crate | Purpose | Optional Features |
+|  | STAC 1.0 catalog/collection/item, MVT 2.1 vector tiles, GeoParquet 1.1 (WKB) writer, 3D Tiles 1.1 tileset + GLB points; cannot_judge unknowns, not certified |  |
 | :--- | :--- | :--- |
 | `service-core` | Bind precedence (`BIND_ADDR > PORT > default`), idle tracking, `/healthz` payload, `Lang` bilingual helper, systemd socket activation (`LISTEN_FDS`), graceful shutdown, `mimalloc` v3 allocator macro | `runtime` (`tokio` + `axum`), `mimalloc` |
 | `ogc-features` | OGC API Features Core types (`Collection`, `Feature`, `Bbox`, `PageQuery`), landing/conformance/collections/items JSON builders | — |
+| `geo-formats` | STAC 1.0 catalog/collection/item, MVT 2.1 vector tiles, GeoParquet 1.1 (WKB) writer, 3D Tiles 1.1 tileset + GLB points; cannot_judge unknowns, not certified | `serde_json` |
 | `security-gateway` | SHA-256 hashed `ApiKeys` (constant-time comparison), token-bucket `RateLimiter`, ring-buffer `AuditLog` | — |
 | `geotrust` | `sha256_hex`, `DatasetManifest`, provenance hash chain verification (`verify_chain`) | — |
 | `tw-data-utils` | CSV escaping/parsing (BOM & quote handling), civil date conversion (UTC/UTC+8), `url_encode`, `xml_escape`, safe `curl -K -` stdin fetcher with retry | `curl-async` (`tokio`) |
