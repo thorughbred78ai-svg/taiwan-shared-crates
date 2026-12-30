@@ -1,0 +1,15 @@
+[package]
+name = "ai-guardrails"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "AI guardrails: secret/PII redaction, prompt-injection detection, deny-by-default tool permissions, eval cases, prompt semver/hash registry (cannot_judge, confidential never cloud) / AI 護欄：遮蔽、注入偵測、工具權限、評測集、prompt 版本管理"
+
+[dependencies]
+ai-router = { path = "../ai-router" }
+serde.workspace = true
+sha2.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

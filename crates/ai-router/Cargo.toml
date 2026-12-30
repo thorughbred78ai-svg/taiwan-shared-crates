@@ -1,0 +1,21 @@
+[package]
+name = "ai-router"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Local-first AI decision router: confidence thresholds, risk levels, human confirmation, cloud escalation / 本機優先 AI 判斷路由"
+keywords = ["ai", "router", "ollama", "decision", "taiwan"]
+categories = ["algorithms"]
+
+[features]
+default = []
+# Consumer binaries opt in and invoke define_global_allocator!() once.
+mimalloc = ["dep:mimalloc"]
+
+[dependencies]
+serde.workspace = true
+mimalloc = { workspace = true, optional = true }
+
+[dev-dependencies]
+serde_json.workspace = true

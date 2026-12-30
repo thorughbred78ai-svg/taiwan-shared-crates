@@ -1,7 +1,7 @@
 # taiwan-shared-crates
 
-Shared MIT Rust workspace extracted from the Taiwan public service suite (Batch 0 local verification stage).  
-台灣公開 MIT 服務系列共用 Rust crate 工作區（Batch 0 本地驗證階段；穩定後再獨立建 repo + git tag）。
+Shared MIT Rust workspace extracted from the Taiwan public service suite.  
+台灣公開 MIT 服務系列共用 Rust crate 工作區。
 
 ## Crates
 
@@ -13,6 +13,8 @@ Shared MIT Rust workspace extracted from the Taiwan public service suite (Batch 
 | `geotrust` | `sha256_hex`, `DatasetManifest`, provenance hash chain verification (`verify_chain`) | — |
 | `tw-data-utils` | CSV escaping/parsing (BOM & quote handling), civil date conversion (UTC/UTC+8), `url_encode`, `xml_escape`, safe `curl -K -` stdin fetcher with retry | `curl-async` (`tokio`) |
 | `ai-judge-core` | AI judgment optimization (Batch 3): cost/quota dashboard, offline queue with backoff/dead-letter, model health checks + circuit breaker, TTL/LRU batch cache; unknown quota/price/health = cannot judge, never faked ok | — |
+| `ai-router` | Local-first AI decision router (Batch 1, merged in Batch 2): rules first, local qwen first, confidence threshold 0.80, cloud escalation only for non-sensitive data, high-risk/irreversible human confirmation, `cannot_judge` never means safe; no network I/O, no keys | `mimalloc` |
+| `ai-guardrails` | AI guardrails (Batch 2): secret/PII redaction (findings carry spans, never raw values), prompt-injection detection (EN + zh-TW), deny-by-default tool permissions, deterministic eval cases, prompt semver/SHA-256 registry; confidential data never escalates to cloud, empty/unknown = cannot judge | — |
 
 ## Verification
 
@@ -20,14 +22,22 @@ Shared MIT Rust workspace extracted from the Taiwan public service suite (Batch 
 cargo test --workspace
 cargo test --workspace --all-features
 cargo clippy --workspace --all-targets --all-features -- -D warnings
+cargo audit
 ```
 
 ## Notes
 
-- None of the 48 other repositories were modified in Batch 0.
+- None of the other repositories were modified in Batch 0.
 - Batch 3 added `ai-judge-core` (cost/quota dashboard, offline queue,
   model health checks, batch cache) with zero new dependencies;
   no other repository was modified. See `SECURITY.md` / `PRIVACY.md`.
+- Batch 2 merged `ai-router` (Batch 1) into this workspace and added
+  `ai-guardrails`; the standalone `~/projects/taiwan-ai-router`
+  directory is retained untouched as the batch-1 source. No
+  production service was rewired; consumer adoption awaits screen/
+  consumer confirmation. 批次 2 併入 `ai-router` 並新增
+  `ai-guardrails`；未接任何正式服務，使用端導入待確認。
 - `security-gateway` and `geotrust` are extracted for opt-in use only.
 - Termux targets (`taoyuan-inspection-termux`) should keep default features without `mimalloc` or socket activation.
-- Once verified in pilot migrations (Batch 1), publish this directory as its own git repository and pin downstream repos via `git = "...", tag = "v0.1.0"`.
+- Downstream repos pin this workspace via `git = "...", tag = "v0.1.0"`
+  once a release tag is cut; until then they use path dependencies.
