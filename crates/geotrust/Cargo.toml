@@ -1,0 +1,11 @@
+[package]
+name = "geotrust"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "GeoTrust dataset integrity: SHA-256 manifests, verification, provenance hash chain"
+
+[dependencies]
+serde.workspace = true
+sha2.workspace = true
