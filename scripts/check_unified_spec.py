@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""hh-spec-v5 unified-spec checker (v1-v4 markers accepted) (HHHuang public MIT suite).
+"""hh-spec-v5 unified-spec checker + hh-c4-v1 (v1-v4 markers accepted) (HHHuang public MIT suite).
 
 Stdlib only, no network, no build: safe to run across all repos and in CI.
 Usage: check_unified_spec.py [repo_dir] [--strict] [--json]
@@ -124,6 +124,14 @@ def main():
         ("zero-trust" in (pii_doc + privacy + docs).lower()
          or "零信任" in pii_doc + privacy + docs),
         "zero-trust API + rate limit + cumulative anomaly + kill switch")
+    # --- hh-c4-v1 architecture diagrams (recommended in window) ---
+    arch = read(os.path.join(root, "ARCHITECTURE.md"))
+    rec("c4:context", "C4Context" in arch,
+        "C4 L1 Context Mermaid diagram in ARCHITECTURE.md at next revamp")
+    rec("c4:container", "C4Container" in arch,
+        "C4 L2 Container Mermaid diagram; L3 for flagship/complex")
+    rec("c4:guide", has("docs/ARCHITECTURE-C4.md") or "hh-c4-v1" in arch,
+        "docs/ARCHITECTURE-C4.md guide/templates (hh-c4-v1)")
     fails = [r for r in results if r[0] == "required" and not r[2]]
     warns = [r for r in results if r[0] == "recommended" and not r[2]]
     if as_json:

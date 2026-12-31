@@ -227,3 +227,16 @@ v5-only gaps are WARN during the migration window.
    device approval, MFA/SSO where available, key expiry/rotation/
    revocation, auth keys never in repos/chat, exit-node/subnet-router
    off by default, audit metadata only; unverified ACL = `cannot_judge`.
+
+8. **Architecture diagrams (hh-c4-v1)**: C4 model + Mermaid
+   diagrams-as-code in `ARCHITECTURE.md` (GitHub-native rendering,
+   no CDN, no image-only source). L1 Context + L2 Container required
+   at next revamp; L3 Component for flagship/complex (multi-crate,
+   gateway); L4 Code never hand-drawn (module map / generated).
+   Person = role only, `System_Boundary` = trust boundary, external
+   systems explicit, every relation labelled purpose + protocol
+   (HTTP localhost / HTTPS / MCP stdio). No secrets, personal data
+   or private topology in diagrams; unknown dependency =
+   `cannot_judge`; a diagram never proves security. Architecture
+   changes update the diagram in the same commit. Guide + templates:
+   `docs/ARCHITECTURE-C4.md`; checker `c4:*` WARN in migration window.

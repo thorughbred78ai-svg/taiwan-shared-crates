@@ -3,6 +3,7 @@
 SemVer; Keep a Changelog format.
 
 ## Unreleased
+- hh-c4-v1: C4 + Mermaid architecture diagrams in hh-spec-v5 (L1/L2 required at next revamp, L3 flagship, L4 never hand-drawn; docs/ARCHITECTURE-C4.md). 2026-12-31.
 - hh-vpn-v1: VPN/private-network access rules in hh-spec-v5 (WireGuard mesh/Tailscale, tailnet ACL least privilege, no public exposure, VPN != authorization). 2026-12-31.
 
 - Six-language UI fix (hh-i18n-v2): unified zh-TW/en/ja/ko/fr/de layer superseding partial switchers.
