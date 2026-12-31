@@ -3,6 +3,7 @@
 SemVer; Keep a Changelog format.
 
 ## Unreleased
+- hh-benchmark-v1: model benchmark validation in hh-spec-v5 (every model finds a benchmark or is labelled cannot_judge/unvalidated; docs/MODEL-BENCHMARK.md). 2026-12-31.
 - hh-c4-v1: C4 + Mermaid architecture diagrams in hh-spec-v5 (L1/L2 required at next revamp, L3 flagship, L4 never hand-drawn; docs/ARCHITECTURE-C4.md). 2026-12-31.
 - hh-vpn-v1: VPN/private-network access rules in hh-spec-v5 (WireGuard mesh/Tailscale, tailnet ACL least privilege, no public exposure, VPN != authorization). 2026-12-31.
 

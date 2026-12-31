@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""hh-spec-v5 unified-spec checker + hh-c4-v1 (v1-v4 markers accepted) (HHHuang public MIT suite).
+"""hh-spec-v5 unified-spec checker + hh-c4-v1 + hh-benchmark-v1 (v1-v4 markers accepted) (HHHuang public MIT suite).
 
 Stdlib only, no network, no build: safe to run across all repos and in CI.
 Usage: check_unified_spec.py [repo_dir] [--strict] [--json]
@@ -132,6 +132,31 @@ def main():
         "C4 L2 Container Mermaid diagram; L3 for flagship/complex")
     rec("c4:guide", has("docs/ARCHITECTURE-C4.md") or "hh-c4-v1" in arch,
         "docs/ARCHITECTURE-C4.md guide/templates (hh-c4-v1)")
+
+    # --- hh-benchmark-v1 model benchmark validation (recommended in window) ---
+    bench = (read(os.path.join(root, "docs/BENCHMARK.md"))
+             + read(os.path.join(root, "docs/MODEL-CARD.md")))
+    bench_record = bench + docs
+    bench_na = "benchmark: n/a" in bench_record.lower()
+    rec("benchmark:inventory",
+        "hh-benchmark-v1" in bench_record or bench_na,
+        "every model has a benchmark record (hh-benchmark-v1) or "
+        "SPEC-COMPLIANCE declares 'benchmark: n/a - no model'")
+    rec("benchmark:provenance-licence",
+        bench_na or (("licen" in bench_record.lower() or "授權" in bench_record)
+                     and ("source" in bench_record.lower() or "來源" in bench_record)),
+        "benchmark source/publisher/licence/attribution/version pinned; "
+        "non-MIT data reference-only")
+    rec("benchmark:metrics-limits",
+        bench_na or (any(w in bench_record.lower() for w in
+                         ("accuracy", "f1", "precision", "recall", "mae",
+                          "rmse", "metric", "準確率", "誤差", "指標"))
+                     and "cannot_judge" in bench_record),
+        "metrics + n/distribution + threshold + limits; no benchmark = "
+        "cannot_judge, never an accuracy/safety claim")
+    rec("benchmark:guide",
+        has("docs/MODEL-BENCHMARK.md") or "hh-benchmark-v1" in bench_record,
+        "docs/MODEL-BENCHMARK.md guide/record template (hh-benchmark-v1)")
     fails = [r for r in results if r[0] == "required" and not r[2]]
     warns = [r for r in results if r[0] == "recommended" and not r[2]]
     if as_json:

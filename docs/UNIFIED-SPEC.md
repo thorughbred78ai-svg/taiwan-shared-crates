@@ -240,3 +240,26 @@ v5-only gaps are WARN during the migration window.
    `cannot_judge`; a diagram never proves security. Architecture
    changes update the diagram in the same commit. Guide + templates:
    `docs/ARCHITECTURE-C4.md`; checker `c4:*` WARN in migration window.
+
+9. **Model benchmark validation (hh-benchmark-v1)**: every model —
+   ML/AI, engineering/simulation, heuristic/scoring — must find a
+   benchmark to validate against before release (existing models at
+   next revamp; checker `benchmark:*` WARN in migration window).
+   Search order: official/standard test cases or reference engines,
+   licensed public datasets (pinned version + retrieval date),
+   expert-labelled local evaluation set, synthetic holdout last and
+   labelled weakest. Record per model in `docs/BENCHMARK.md` or
+   `docs/MODEL-CARD.md`: benchmark source/licence/attribution, n and
+   distribution, split + leakage check, metrics with predefined
+   acceptance threshold and baseline, reproducibility command/seed/
+   date, limits and `cannot_judge` conditions. No benchmark found
+   after a recorded search = `cannot_judge`/unvalidated, label
+   visible, no accuracy/safety claim. Synthetic holdout != real-world
+   validation; vendor scores != task validation; benchmark pass !=
+   certification or engineer sign-off. Non-MIT benchmark data is
+   reference-only, never redistributed; no personal/confidential
+   data in benchmark sets. Re-run on model/parameter/prompt/threshold
+   change. Projects with no model declare `benchmark: n/a — no model`
+   in `docs/SPEC-COMPLIANCE.md`; silence = missed revamp. Guide +
+   record template: `docs/MODEL-BENCHMARK.md`. Performance benchmarks
+   (latency/RSS) never substitute for model-validity validation.

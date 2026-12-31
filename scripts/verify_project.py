@@ -100,6 +100,20 @@ def verify(root,args):
             step("pii-scan","PASS" if rc==0 else "FAIL",tail)
         else:
             step("pii-scan","WARN","check_pii.py missing; adopt at next revamp (cannot_judge)")
+    if not args.skip_benchmark:
+        bench_text = ""
+        for rel in ("docs/BENCHMARK.md", "docs/MODEL-CARD.md",
+                    "docs/SPEC-COMPLIANCE.md", "README.md"):
+            p = root/rel
+            if p.exists(): bench_text += p.read_text(errors="ignore")
+        if "hh-benchmark-v1" in bench_text or "benchmark: n/a" in bench_text.lower():
+            step("model-benchmark", "PASS",
+                 "benchmark record or n/a declaration present (hh-benchmark-v1); "
+                 "rerun the project benchmark command on model changes")
+        else:
+            step("model-benchmark", "WARN",
+                 "no benchmark record / n/a declaration; every model needs a "
+                 "benchmark or cannot_judge label (hh-benchmark-v1)")
     if (root/"Cargo.lock").exists() and not args.skip_audit:
         rc,tail=run(["cargo","audit","--no-fetch","--stale","-f",str(root/"Cargo.lock")],root,180)
         step("rustsec-audit","PASS" if rc==0 else "FAIL",tail)
@@ -125,6 +139,7 @@ def main():
     ap.add_argument("--skip-spec",action="store_true")
     ap.add_argument("--skip-secret",action="store_true")
     ap.add_argument("--skip-pii",action="store_true")
+    ap.add_argument("--skip-benchmark",action="store_true")
     ap.add_argument("--skip-audit",action="store_true")
     ap.add_argument("--no-wait",action="store_true")
     ap.add_argument("--json",action="store_true")
