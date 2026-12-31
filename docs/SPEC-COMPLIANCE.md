@@ -12,3 +12,4 @@ Creator: HHHuang. License: MIT.
 
 Golden data: see docs/GOLDEN-DATA.md; run scripts/validate_golden.py.
 - hh-spec-v4 adopted: spec/hh-spec-v4.json; source catalog docs/SOURCE-CATALOG.md; SWMM/Taiwan-wide patterns per UNIFIED-SPEC v4.
+- hh-spec-v5 adopted: personal data protection (hh-pii-v1), docs/PERSONAL-DATA-PROTECTION.md, spec/hh-spec-v5.json, scripts/check_pii.py in verification gate.

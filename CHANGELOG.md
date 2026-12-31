@@ -12,3 +12,4 @@ SemVer; Keep a Changelog format.
 
 - Golden-data validation fixtures/script (RFC7946/STAC/OGC/SensorThings structures, synthetic values).
 - hh-spec-v4: SWMM interop, Taiwan-wide coverage, source catalog (docs/SOURCE-CATALOG.md), analysis/visual low-cost patterns.
+- hh-spec-v5: personal data protection (hh-pii-v1) — zero-trust API, rate limit + cumulative anomaly, DLP egress scan (check_pii.py), multi-tool scanning; docs/PERSONAL-DATA-PROTECTION.md.

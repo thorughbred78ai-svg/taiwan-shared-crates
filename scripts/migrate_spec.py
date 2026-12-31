@@ -4,7 +4,7 @@
 import os,sys,shutil
 tpl=os.path.expanduser('~/projects/taiwan-rust-service-template')
 repo=os.path.abspath(sys.argv[1]); apply='--apply' in sys.argv
-files=['scripts/check_unified_spec.py','scripts/deploy_check.py','.github/workflows/spec-check.yml']
+files=['scripts/check_unified_spec.py','scripts/deploy_check.py','scripts/check_pii.py','docs/PERSONAL-DATA-PROTECTION.md','.github/workflows/spec-check.yml']
 for f in files:
  dst=os.path.join(repo,f)
  if os.path.exists(dst): print('keep   ',f)

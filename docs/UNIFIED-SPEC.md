@@ -179,3 +179,40 @@ at their next revamp, v4-only gaps WARN during the window.
 5. AI default and verification gate unchanged from v3
    (qwen3.5:0.8b think:false, concurrency 1, >=85C downshift, >=90C defer,
    confidential never escalates; verify_project.py gate + RustSec).
+
+## hh-spec-v5 — personal data protection / 個資防護 (2026-12-31)
+
+Frank directive: after the 2026-12 MyData incident (authentication bypass
++ low-volume, long-duration API scraping; single-tool source scans and
+penetration tests missed the flaw), personal-data protection becomes a
+standing revamp item for every project. Full checklist:
+`docs/PERSONAL-DATA-PROTECTION.md` (marker `hh-pii-v1`). Anti-churn still
+applies: v1-v4 markers accepted, repos migrate at their next revamp,
+v5-only gaps are WARN during the migration window.
+
+1. **Collect nothing by default**: data inventory in `docs/PRIVACY.md`
+   (fields/purpose/source/retention/deletion), minimisation, purpose
+   limitation; unknown retention = `cannot_judge`.
+2. **Zero-trust API**: authn + object-level authz per request (no
+   BOLA/IDOR), deny by default, never trust client identity fields,
+   short-lived tokens with rotation/revocation, mTLS or signed
+   service-to-service, fail closed (503 `cannot_judge`) when keys are
+   unconfigured, bind `127.0.0.1` by default.
+3. **Rate limit + anomaly**: per-identity/IP/endpoint quotas, bulk
+   export caps, cumulative distinct-record alerts against low-and-slow
+   scraping, endpoint/key kill switch.
+4. **DLP at every egress**: scan/redact before logs, AI prompts,
+   exports, errors and commits (`ai-guardrails` + `scripts/check_pii.py`,
+   values never printed); mask UI/logs; hash-only lookup (breach.tw
+   pattern); TLS/at-rest encryption; keys env mode 600; confidential/
+   personal/unknown never escalates to cloud AI.
+5. **Audit + multi-tool scan**: hash-chained access audit without raw
+   personal data; verification gate gains a PII-scan step. RustSec +
+   secret/PII scan + SAST/penetration/AI review complement each other;
+   one clean scan never proves safe.
+6. **Incident response**: disable endpoint/key first, preserve audit,
+   assess cumulative scope, rotate, notify per law; never publish
+   affected identifiers; synthetic labelled examples only.
+   Reference MIT projects are concept only (breach.tw, lumen-argus,
+   pii-veil, llm-redaction-gateway); external-API DLP that requires
+   sending personal data out for scanning is excluded.
