@@ -4,3 +4,6 @@ SemVer; Keep a Changelog format.
 
 ## Unreleased
 - hh-spec-v2: international-first mapping, deploy check, migration script.
+
+## Unreleased
+- hh-spec-v3: verification gate + vulnerability scan + low-cost analysis/visual; AI default qwen3.5:0.8b think:false.

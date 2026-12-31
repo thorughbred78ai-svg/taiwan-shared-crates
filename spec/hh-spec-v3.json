@@ -1,0 +1,54 @@
+{
+ "spec": "hh-spec-v3",
+ "creator": "HHHuang",
+ "license": "MIT",
+ "canonical": "taiwan-shared-crates/docs/UNIFIED-SPEC.md",
+ "template": "taiwan-rust-service-template",
+ "accepts": [
+  "hh-spec-v1",
+  "hh-spec-v2"
+ ],
+ "anti_churn": "migrate at next revamp; v3-only items WARN during window, never flag-day rewrite",
+ "verification_gate": {
+  "tool": "scripts/verify_project.py (sequential, stdlib, timeouts, cpu guard pause>=85C abort>=90C)",
+  "steps": [
+   "spec-check",
+   "secret-pattern scan (values never printed)",
+   "RustSec cargo-audit offline DB",
+   "cargo test (opt-in flag)",
+   "deploy_check binary freshness+socket+health (opt-in port)",
+   "Playwright computed-style day/night + real screenshot after visible change"
+  ],
+  "cannot_judge": "unreadable temp/load, missing checker/tool, stale advisory DB labelled; never safe/good"
+ },
+ "vulnerability_scan": {
+  "rust": "RustSec cargo-audit + Dependabot (Renovate disabled by operator decision)",
+  "supply_chain": "OpenSSF Scorecard; SPDX SBOM; SLSA/cosign on release, never claim unmet level",
+  "secrets": "high-confidence pattern scan before commit/push; values never printed or routed via chat"
+ },
+ "analysis_visual_low_cost": {
+  "analysis": "AquaScope-style unified collector/schema + evidence labels (observed/satellite/model/registry/statistics/mixed/cannot_judge); reproducible pipelines only where real data exists",
+  "visual": "Mini-Taiwan-style situation dashboard convergence; MapLibre+PMTiles in place (tileserver-rs/fastgeoapi pattern: OGC/GeoParquet/PMTiles served where they are, no second copy); deck.gl/Cesium only lazy-loaded where GPU/3D truly needed; default inline SVG/canvas sparklines, no CDN, no heavy deps",
+  "honesty": "no fabricated data/coordinates/streams; cannot_judge labelled; dark/light computed-style checked"
+ },
+ "ai_default": {
+  "local_model": "qwen3.5:0.8b",
+  "think": false,
+  "max_concurrency_normal": 1,
+  "cloud_confidence_below": 0.8,
+  "confidential_never_escalates": true,
+  "downshift_from_c": 85,
+  "defer_from_c": 90,
+  "unreadable": "cannot_judge",
+  "note": "2b only by explicit operator choice for a named task; default is 0.8b no-think to save quota/heat"
+ },
+ "international": {
+  "supply_chain": "OpenSSF Scorecard",
+  "provenance": "SLSA",
+  "sbom": "SPDX",
+  "geo": "OGC (conformance_claimed:false until official validator)",
+  "a11y": "WCAG 2.2 AA target",
+  "versioning": "SemVer + Keep a Changelog",
+  "ai_governance": "TW gov GenAI guidelines 2023-08-31"
+ }
+}
