@@ -148,3 +148,34 @@ WARN during the migration window — no flag-day rewrite of 56 repos.
    confidence <0.80 or complex may consider cloud; confidential/personal/
    unknown never escalates; >=85C cloud off, >=90C defer; `qwen3.5:2b`
    only by explicit operator choice for a named task.
+
+## hh-spec-v4 — SWMM, Taiwan-wide, source catalog, analysis/visual (2026-12-31)
+
+Frank directive: start v4 bundling the low-cost strengths already assessed
+(SWMM interop, MRRpy/FloodGuard analysis concepts, hk-open-data/dutch-data/
+living-montreal source-catalog patterns) and expand Taoyuan-only scope to
+all Taiwan. Anti-churn still applies: v1-v3 markers accepted, repos migrate
+at their next revamp, v4-only gaps WARN during the window.
+
+1. **SWMM interop** (storm-sewer-analyzer first): export EPA SWMM `.inp`
+   from real section rows (junctions/outfall/conduits/xsections/DWF) and
+   structurally validate `.inp` before an external engine run. Missing
+   station/invert/ground/shape/Manning n = 422 `cannot_judge`, never
+   fabricated defaults. No engine is bundled; simulation results are
+   `cannot_judge` until run externally (EPA SWMM/PySWMM/swmm_api) and read
+   back for comparison. Reference MIT projects are concept/reference only
+   until licence+attribution are checked (docs/SOURCE-CATALOG.md).
+2. **Taiwan-wide coverage**: county-by-county source inventory first; all
+   22 counties listed, zero points / no keyless source = `cannot_judge`
+   (never safe/normal). Pattern: `GET /api/coverage/taiwan` counting real
+   runtime points per county/category.
+3. **Source catalog** `tw-source-catalog/1`: every source declares
+   publisher/licence/coverage/evidence/freshness/key_required/
+   cannot_judge_when; validated by `scripts/check_source_catalog.py`.
+4. **Analysis/visual (low cost)**: MRRpy-style rainfall-runoff/HAND and
+   FloodGuard-style transparent risk score/safe-route only on real data,
+   labelled model/heuristic, never an official warning; inline SVG
+   longitudinal profile/sparklines, MapLibre+PMTiles in place, no CDN.
+5. AI default and verification gate unchanged from v3
+   (qwen3.5:0.8b think:false, concurrency 1, >=85C downshift, >=90C defer,
+   confidential never escalates; verify_project.py gate + RustSec).

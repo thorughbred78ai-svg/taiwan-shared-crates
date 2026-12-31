@@ -11,3 +11,4 @@ Creator: HHHuang. License: MIT.
 - A11y target: WCAG 2.2 AA (documented target, not a conformance claim).
 
 Golden data: see docs/GOLDEN-DATA.md; run scripts/validate_golden.py.
+- hh-spec-v4 adopted: spec/hh-spec-v4.json; source catalog docs/SOURCE-CATALOG.md; SWMM/Taiwan-wide patterns per UNIFIED-SPEC v4.

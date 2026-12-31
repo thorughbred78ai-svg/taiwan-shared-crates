@@ -1,0 +1,72 @@
+{
+ "spec": "hh-spec-v4",
+ "creator": "HHHuang",
+ "license": "MIT",
+ "canonical": "taiwan-shared-crates/docs/UNIFIED-SPEC.md",
+ "template": "taiwan-rust-service-template",
+ "accepts": [
+  "hh-spec-v1",
+  "hh-spec-v2",
+  "hh-spec-v3"
+ ],
+ "anti_churn": "migrate at next revamp; v4-only items WARN during window, never flag-day rewrite",
+ "swmm_interop": {
+  "export": "EPA SWMM .inp from real section rows (junctions/outfall/conduits/xsections/DWF); missing station/invert/ground/shape/n = 422 cannot_judge, never fabricated defaults",
+  "validate": "structural .inp check (sections, conduit node refs, xsection refs) before external engine run",
+  "engine": "no SWMM engine bundled; simulation results cannot_judge until run in EPA SWMM / PySWMM / swmm_api externally and read back for comparison",
+  "reference_mit": [
+   "MarkusPic/swmm_api",
+   "agentic-swmm-workflow",
+   "PySWMM (concept/reference; check licence before copying code)"
+  ]
+ },
+ "taiwan_wide_coverage": {
+  "rule": "Taoyuan-only packages expand county by county only after per-county source inventory; 22 counties listed, zero points or no keyless source = cannot_judge (never safe/normal/no-data-exists)",
+  "endpoint_pattern": "/api/coverage/taiwan counts real points per county/category from runtime data"
+ },
+ "source_catalog": {
+  "schema": "tw-source-catalog/1",
+  "doc": "docs/SOURCE-CATALOG.md",
+  "required_fields": [
+   "id",
+   "publisher",
+   "licence",
+   "coverage",
+   "evidence",
+   "freshness",
+   "key_required",
+   "cannot_judge_when"
+  ],
+  "checker": "scripts/check_source_catalog.py (stdlib, timeouts n/a offline)",
+  "reference_patterns": [
+   "hk-open-data-skills: no-key official-source skills",
+   "dutch-data: MCP/CLI/skills source directory",
+   "living-montreal: source catalogue with publisher/licence/coverage per dataset"
+  ]
+ },
+ "analysis_visual_low_cost": {
+  "analysis": "MRRpy-style rainfall-runoff/HAND concepts and FloodGuard-style transparent risk score + safe-route only on real data, labelled model/heuristic, never official warning",
+  "visual": "inline SVG longitudinal profile / sparklines, MapLibre+PMTiles in place, no CDN/heavy deps; deck.gl/Cesium lazy only for proven GPU/3D need"
+ },
+ "ai_default": {
+  "local_model": "qwen3.5:0.8b",
+  "think": false,
+  "max_concurrency_normal": 1,
+  "cloud_confidence_below": 0.8,
+  "confidential_never_escalates": true,
+  "downshift_from_c": 85,
+  "defer_from_c": 90,
+  "unreadable": "cannot_judge"
+ },
+ "verification_gate": "hh-spec-v3 gate unchanged (spec-check, secret scan, RustSec, cargo test, deploy_check, Playwright day/night + real screenshot after visible change)",
+ "international": {
+  "supply_chain": "OpenSSF Scorecard",
+  "provenance": "SLSA",
+  "sbom": "SPDX",
+  "geo": "OGC (conformance_claimed:false until official validator)",
+  "a11y": "WCAG 2.2 AA target",
+  "versioning": "SemVer + Keep a Changelog",
+  "ai_governance": "TW gov GenAI guidelines 2023-08-31",
+  "drainage": "EPA SWMM .inp interchange (export/validate; no engine bundled, no result claimed)"
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "schema": "tw-source-catalog/1",
+ "note": "example only; values labelled, not observations",
+ "sources": [
+  {
+   "id": "example_cannot_judge",
+   "publisher": "example",
+   "licence": "MIT (example)",
+   "coverage": [
+    "cannot_judge"
+   ],
+   "evidence": "cannot_judge",
+   "freshness": "unknown",
+   "key_required": false,
+   "cannot_judge_when": "no keyless source inventoried yet"
+  }
+ ]
+}
