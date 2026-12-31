@@ -1,6 +1,6 @@
-# 統一規格 hh-spec-v1 / Unified Spec for the HHHuang Public MIT Suite
+# 統一規格 hh-spec-v2 / Unified Spec for the HHHuang Public MIT Suite
 
-Creator: HHHuang. License: MIT. Version: `hh-spec-v1` (2026-12-31).
+Creator: HHHuang. License: MIT. Version: `hh-spec-v2 (2026-12-31; v1 markers accepted).
 Canonical home: `taiwan-shared-crates` (this file + `spec/` + `scripts/`).
 Adoption template: `taiwan-rust-service-template`. Reference implementations:
 `taiwan-geosecure`, `taiwan-water-hub`, `taiwan-gis-ai`, `taiwan-gov-data-mcp`.
@@ -86,3 +86,31 @@ equivalents (`themeToggle`, `/api/ai/status`, six-lang option values) so
 already-revamped repos are not false-flagged. Bump to `hh-spec-v2` only
 with a checker update + migration note here; repos migrate at their next
 revamp, not in a flag-day rewrite.
+
+## hh-spec-v2 — international rules first / 國際規則為主 (2026-12-31)
+
+Frank directive: international standards are the canon; hh-spec only maps
+them to this suite, it does not invent parallel rules.
+
+| area | international standard | suite mapping |
+|---|---|---|
+| supply-chain security | OpenSSF Scorecard + Best Practices | scorecard.yml; SECURITY.md |
+| build provenance | SLSA | provenance/cosign on release; never claim a level not met |
+| SBOM / licence | SPDX | SPDX SBOM workflow; MIT + SPDX id in Cargo.toml |
+| geospatial | OGC (API Features/STAC/GeoParquet/3D Tiles) | conformance_claimed:false until official validator passes |
+| accessibility | WCAG 2.2 AA (target) | documented target, not a conformance claim |
+| versioning | SemVer + Keep a Changelog | CHANGELOG.md; release-plz |
+| AI governance | TW gov GenAI guidelines (2023-08-31) | expert final judgement; confidential never to cloud |
+
+New in v2 (checker: WARN during migration window, not FAIL):
+- **Deploy check** `scripts/deploy_check.py`: binary freshness (binary newer
+  than src/Cargo.toml — prevents 未重建 misses), health/version endpoint,
+  CPU temp <90C (unreadable = cannot_judge). Run after every revamp:
+  build (low parallelism, pause >=85C) -> restart -> deploy_check -> screenshot.
+- **Version visible**: health/UI shows version so stale binaries are obvious.
+- **Screenshot automation**: real headless capture after visible changes;
+  never fabricated; missing data = labelled, not faked.
+- **Anti-churn**: spec version freeze between batch windows; repos migrate
+  at their next revamp (no flag-day); backward compatible markers (v1
+  accepted by v2 checker); exceptions explicit in SPEC-EXCEPTIONS.md;
+  `scripts/migrate_spec.py` dry-run-first automated migration, no overwrites.

@@ -1,9 +1,11 @@
 # Spec compliance — taiwan-shared-crates
 
-- Spec: `hh-spec-v1` (canonical home; see `docs/UNIFIED-SPEC.md`)
+- Spec: `hh-spec-v2 (v1 accepted)` (canonical home; see `docs/UNIFIED-SPEC.md`)
 - Kind: rust-cli/mcp (shared crates; no web UI — UI checks N/A)
 - Checker: `scripts/check_unified_spec.py` + CI `spec-check.yml`
-- Snippets/manifest: `spec/snippets/`, `spec/hh-spec-v1.json`
+- Snippets/manifest: `spec/snippets/`, `spec/hh-spec-v2 (v1 accepted).json`
 - Limits: cannot_judge never means safe; AI crates are routing/guardrail
   logic, not a hosted model; screen confirmation by Frank pending.
 Creator: HHHuang. License: MIT.
+- v2: international-first mapping, deploy_check.py, migration window (new items WARN).
+- A11y target: WCAG 2.2 AA (documented target, not a conformance claim).

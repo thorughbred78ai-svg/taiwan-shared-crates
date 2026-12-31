@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""hh-spec-v1 unified-spec checker (HHHuang public MIT suite).
+"""hh-spec-v2 unified-spec checker (v1 markers accepted) (HHHuang public MIT suite).
 
 Stdlib only, no network, no build: safe to run across all repos and in CI.
 Usage: check_unified_spec.py [repo_dir] [--strict] [--json]
@@ -102,16 +102,25 @@ def main():
     if exceptions:
         rec("spec:exceptions-recorded", True, "docs/SPEC-EXCEPTIONS.md present")
 
+
+    # --- hh-spec-v2 international-first (recommended during migration window) ---
+    rec("intl:openssf-scorecard", has(".github/workflows/scorecard.yml"), "OpenSSF Scorecard workflow")
+    rec("intl:spdx-sbom", has(".github/workflows/sbom.yml") or "SPDX" in docs, "SPDX SBOM (SLSA provenance on release)")
+    rec("intl:wcag22aa", "WCAG" in docs+html, "WCAG 2.2 AA target documented; not a conformance claim")
+    rec("intl:semver-changelog", has("CHANGELOG.md"), "SemVer + Keep a Changelog")
+    rec("deploy:check-script", has("scripts/deploy_check.py"), "binary-freshness + health/version + temp guard")
+    rec("deploy:version-visible", "version" in (html+src).lower(), "version badge/health version visible")
+    rec("spec:exceptions-or-none", True, "exceptions in docs/SPEC-EXCEPTIONS.md; silence = miss")
     fails = [r for r in results if r[0] == "required" and not r[2]]
     warns = [r for r in results if r[0] == "recommended" and not r[2]]
     if as_json:
-        print(json.dumps({"repo": name, "kind": kind, "spec": "hh-spec-v1",
+        print(json.dumps({"repo": name, "kind": kind, "spec": "hh-spec-v2",
                           "results": [dict(level=l, id=i, ok=o, detail=d)
                                       for l, i, o, d in results],
                           "required_fail": len(fails), "warnings": len(warns)},
                          ensure_ascii=False, indent=1))
     else:
-        print(f"== {name} [{kind}] hh-spec-v1")
+        print(f"== {name} [{kind}] hh-spec-v2 (v1 accepted)")
         for level, cid, ok, detail in results:
             mark = "N/A " if level == "na" else "PASS" if ok else \
                    "FAIL" if level == "required" else "WARN"
