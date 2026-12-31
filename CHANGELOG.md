@@ -3,6 +3,7 @@
 SemVer; Keep a Changelog format.
 
 ## Unreleased
+- hh-vpn-v1: VPN/private-network access rules in hh-spec-v5 (WireGuard mesh/Tailscale, tailnet ACL least privilege, no public exposure, VPN != authorization). 2026-12-31.
 
 - Six-language UI fix (hh-i18n-v2): unified zh-TW/en/ja/ko/fr/de layer superseding partial switchers.
 - hh-spec-v2: international-first mapping, deploy check, migration script.

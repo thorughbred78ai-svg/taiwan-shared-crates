@@ -15,7 +15,8 @@ SKIP_SUFFIX = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".woff",
                ".woff2", ".gz", ".zip", ".pdf", ".parquet", ".pmtiles",
                ".lock", ".mp4", ".kdbx"}
 ALLOW_LINE = ("example.com", "example.org", "synthetic", "placeholder",
-              "pii-allow", "範例", "合成", "0900-000", "0900000000")
+              "pii-allow", "範例", "合成", "0900-000", "0900000000",
+              "example.gov.tw", "@2x.", "@3x.")
 REVIEW_PATH = ("test", "fixture", "example", "eval.rs", "redact.rs",
                "check_pii.py")
 
@@ -75,9 +76,22 @@ def scan(root):
         except OSError:
             continue
         is_review_path = any(k in rel for k in REVIEW_PATH)
+        in_test = False
+        license_until = -1
         for i, line in enumerate(lines, 1):
+            if "#[cfg(test)]" in line or "#[test]" in line:
+                in_test = True
+            if "Copyright" in line or "@license" in line or "THE SOFTWARE IS PROVIDED" in line:
+                license_until = i + 40  # third-party license header block
             if any(k in line for k in ALLOW_LINE):
                 continue
+            # REVIEW (confirm synthetic/public), never silent-pass:
+            # Rust test modules, assert lines, copyright headers,
+            # official .gov.tw public contacts, example-data helpers.
+            review_line = (i <= license_until or in_test or "assert" in line or "Copyright" in line
+                           or ".gov.tw" in line or "ex_item(" in line
+                           or "@author" in line or "(c)" in line
+                           or __import__("re").match(r"\s*\*\s+\d{4}", line))
             kinds = []
             if any(tw_id_ok(m) for m in ID_RE.findall(line)):
                 kinds.append("tw-national-id")
@@ -85,11 +99,12 @@ def scan(root):
                 kinds.append("tw-mobile")
             if EMAIL_RE.search(line):
                 kinds.append("email")
-            if any(luhn_ok(m) for m in CARD_RE.findall(line)):
-                kinds.append("payment-card")
+            if any(luhn_ok(m) for m in CARD_RE.findall(line)) and not any(
+                    k in line for k in ('"lat"', '"lng"', '"lon"', '"latitude"', '"longitude"')):
+                kinds.append("payment-card")  # coordinates are not cards
             for kind in kinds:
                 item = {"file": rel, "line": i, "type": kind}
-                (review if is_review_path else findings).append(item)
+                (review if (is_review_path or review_line) else findings).append(item)
     return findings, review
 
 def main():

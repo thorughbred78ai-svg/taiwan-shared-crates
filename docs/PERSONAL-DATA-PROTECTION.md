@@ -104,3 +104,31 @@ flag-day rewrite), confirm or record an exception in
 - 多工具掃描互補（單一工具乾淨不代表安全，否則 cannot_judge）；
   事件先停用端點/金鑰、保全稽核、依法通報，不公開受影響識別資料。
 - 每套於下次改版套用上方檢查表；遷移期 checker 僅 WARN，不強制全套重寫。
+
+## VPN / private-network access (hh-vpn-v1)
+- Network layer, not per-app code: do not embed a VPN in each project.
+  Remote/private access uses a WireGuard-based mesh — the existing
+  Tailscale deployment (client is BSD-3, not MIT) — or a self-hosted
+  alternative (e.g. Headscale/NetBird) only after licence/maintenance
+  review. Popular MIT VPN managers/wrappers are concept references only;
+  check licence before copying any code.
+- Services bind `127.0.0.1` by default. Never publicly expose admin or
+  personal-data endpoints (no public port-forward, no `0.0.0.0` for
+  private services); remote access goes through the tailnet with
+  least-privilege ACLs scoped per device/user/port.
+- VPN membership is not authorization: per-request authn + object-level
+  authz, deny by default and rate limits still apply inside the VPN.
+- Device approval required; MFA/SSO where available; keys expire,
+  rotate and are revoked for lost devices; auth keys never enter repos
+  or chat (env/file mode 600 only).
+- Exit-node and subnet-router advertising are off by default and need
+  explicit approval; check DNS-leak / kill-switch behaviour on clients.
+- Audit connection metadata only (no raw personal data). If ACLs or
+  device inventory cannot be verified, status is `cannot_judge`, never
+  assumed safe. Phone/Termux uses the system VPN client only — no extra
+  resident VPN process.
+- 遠端存取走 WireGuard 類 mesh VPN（現有 Tailscale；或自架替代方案須先查
+  授權），不把 VPN 嵌入各專案；服務預設綁 127.0.0.1、私人端點不公開，
+  ACL 最小權限到裝置/使用者/port；VPN 內仍須每請求驗證與物件層級授權；
+  裝置核准、金鑰過期輪替撤銷、exit node 預設關閉；ACL 未驗證 =
+  `cannot_judge`，不假設安全。

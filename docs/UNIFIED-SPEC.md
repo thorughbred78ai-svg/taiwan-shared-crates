@@ -216,3 +216,14 @@ v5-only gaps are WARN during the migration window.
    Reference MIT projects are concept only (breach.tw, lumen-argus,
    pii-veil, llm-redaction-gateway); external-API DLP that requires
    sending personal data out for scanning is excluded.
+
+7. **VPN / private-network access (hh-vpn-v1)**: remote access via a
+   WireGuard-based mesh (existing Tailscale, client BSD-3 not MIT;
+   self-hosted Headscale/NetBird only after licence review; MIT VPN
+   managers/wrappers concept only), never embedded per app. Bind
+   `127.0.0.1` default, no public exposure of admin/personal-data
+   endpoints, tailnet ACLs least-privilege per device/user/port, VPN
+   membership != authorization (authn + object-level authz still apply),
+   device approval, MFA/SSO where available, key expiry/rotation/
+   revocation, auth keys never in repos/chat, exit-node/subnet-router
+   off by default, audit metadata only; unverified ACL = `cannot_judge`.
