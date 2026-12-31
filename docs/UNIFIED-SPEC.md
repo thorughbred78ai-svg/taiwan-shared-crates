@@ -40,7 +40,7 @@ is explicit; silence is a miss.
    follows system until the user chooses, no CDN, additive only — the
    original layout and operations must not change. Map tiles/canvas/
    status colours keep their colours; never claim full-page dark.
-4. **i18n** (`hh-i18n-v1`): six-language switcher zh-TW/en/ja/ko/fr/de
+4. **i18n** (`hh-i18n-v2`, supersedes v1): unified six-language UI layer zh-TW/en/ja/ko/fr/de translating visible UI text (not only AI card / main copy); legacy zh/en and partial i18n6 selectors are hidden/synced; untranslated proper nouns or upstream data may remain original or English fallback and must be labelled; cannot_judge never means safe
    (`?lang=` + `localStorage["hhhuang-lang6"]`). Partial translation is
    allowed only when labelled in-page; untranslated text stays zh-TW/en.
 5. **AI card** (`hh-ai-v1`): local-AI status card with start/stop/refresh.
@@ -80,7 +80,7 @@ is explicit; silence is a miss.
 
 ## Versioning / 版本
 
-Markers in pages (`hh-theme-v1`, `hh-i18n-v1`, `hh-ai-v1`, `hh-spec-v1`)
+Markers in pages (`hh-theme-v1`, `hh-i18n-v2` (v1 accepted during migration), `hh-ai-v1`, `hh-spec-v1`)
 identify the adopted revision. The checker also accepts legacy
 equivalents (`themeToggle`, `/api/ai/status`, six-lang option values) so
 already-revamped repos are not false-flagged. Bump to `hh-spec-v2` only

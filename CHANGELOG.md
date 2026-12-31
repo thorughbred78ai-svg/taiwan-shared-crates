@@ -3,6 +3,8 @@
 SemVer; Keep a Changelog format.
 
 ## Unreleased
+
+- Six-language UI fix (hh-i18n-v2): unified zh-TW/en/ja/ko/fr/de layer superseding partial switchers.
 - hh-spec-v2: international-first mapping, deploy check, migration script.
 
 ## Unreleased
