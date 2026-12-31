@@ -43,3 +43,13 @@ cargo audit
 - Termux targets (`taoyuan-inspection-termux`) should keep default features without `mimalloc` or socket activation.
 - Downstream repos pin this workspace via `git = "...", tag = "v0.1.0"`
   once a release tag is cut; until then they use path dependencies.
+
+## Batch C flagship parity / 旗艦比照改版 (2026-12-31, unreleased / 未發布)
+
+- 本 repo 為旗艦比照改版的共用正本：UI 主題 `docs/UI-THEME.md`
+  （Primer+Linear 日夜 hh-theme-v1）、本機 AI 閘門 `docs/AI-STATUS.md`
+  （≥85°C 降載、≥90°C 延後、讀不到 = cannot_judge）、證據標示
+  tw-evidence-label/1。函式庫本身無 UI/服務，卡片在各消費端服務。
+- 六語：ja/ko/fr/de 為摘要存根（部分翻譯，如實標示），全文以 README.md 為準。
+- 離線：函式庫離線可用；消費端 CDN/圖磚/上游資料需連網。
+- MIT · HHHuang。無密鑰、無個資。
