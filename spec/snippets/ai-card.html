@@ -1,0 +1,22 @@
+<!-- hh-ai-v1 snippet: local AI status card. Start/stop toggles ONLY this
+     service's AI gate (shared Ollama untouched). Static pages: probe fails
+     -> cannot_judge (not safe). Guards: >=85C downshift, >=90C defer, no
+     cloud escalation for confidential data, high risk = human confirmation,
+     AI output needs expert final judgement. -->
+<section class="card" id="aiCard"><h2>本機 AI 狀態 / Local AI</h2>
+<p id="aiOut">cannot_judge</p>
+<button id="aiStart" type="button">啟動 Start</button>
+<button id="aiStop" type="button">停止 Stop</button>
+<button id="aiRefresh" type="button">重新整理 Refresh</button></section>
+<script>
+(function(){var out=document.getElementById('aiOut');
+function show(j){out.textContent='AI: '+(j.ai_enabled?'啟動 enabled':'停止 stopped')
+ +' · '+(j.effective_state||'cannot_judge');}
+function load(){fetch('/api/ai/status').then(function(r){return r.json();})
+ .then(show).catch(function(){out.textContent='cannot_judge';});}
+function act(p){fetch(p,{method:'POST'}).then(load).catch(load);}
+document.getElementById('aiStart').addEventListener('click',function(){act('/api/ai/start');});
+document.getElementById('aiStop').addEventListener('click',function(){act('/api/ai/stop');});
+document.getElementById('aiRefresh').addEventListener('click',load);
+load();setInterval(load,15000);})();
+</script>

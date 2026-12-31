@@ -1,0 +1,71 @@
+{
+ "spec": "hh-spec-v1",
+ "creator": "HHHuang",
+ "license": "MIT",
+ "canonical": "taiwan-shared-crates/docs/UNIFIED-SPEC.md",
+ "template": "taiwan-rust-service-template",
+ "checker": "scripts/check_unified_spec.py",
+ "kinds": [
+  "web-rust",
+  "web-static",
+  "rust-cli/mcp",
+  "docs/other"
+ ],
+ "markers": [
+  "hh-spec-v1",
+  "hh-theme-v1",
+  "hh-i18n-v1",
+  "hh-ai-v1"
+ ],
+ "legacy_equivalents": {
+  "ui:theme-day-night": [
+   "themeToggle"
+  ],
+  "ui:ai-card": [
+   "/api/ai/status"
+  ],
+  "ui:i18n-six-lang": [
+   "ja/ko/fr/de option values"
+  ]
+ },
+ "forbidden_header": [
+  "水務局",
+  "桃園市政府",
+  "桃園市"
+ ],
+ "languages": [
+  "zh-TW",
+  "en",
+  "ja",
+  "ko",
+  "fr",
+  "de"
+ ],
+ "ai_guard": {
+  "downshift_from_c": 85,
+  "defer_from_c": 90,
+  "cloud_confidence_below": 0.8,
+  "confidential_never_escalates": true,
+  "unreadable": "cannot_judge"
+ },
+ "required_docs": [
+  "AGENTS.md",
+  "llms.txt",
+  "ARCHITECTURE.md",
+  "CONTRIBUTING.md",
+  "ROADMAP.md",
+  "LICENSE",
+  "SECURITY.md",
+  "README.md",
+  "README.ja.md",
+  "README.ko.md",
+  "README.fr.md",
+  "README.de.md",
+  "docs/SPEC-COMPLIANCE.md"
+ ],
+ "required_ci": [
+  "ci.yml",
+  "spec-check.yml",
+  "audit.yml (rust only)"
+ ]
+}

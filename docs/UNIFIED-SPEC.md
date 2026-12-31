@@ -1,0 +1,88 @@
+# 統一規格 hh-spec-v1 / Unified Spec for the HHHuang Public MIT Suite
+
+Creator: HHHuang. License: MIT. Version: `hh-spec-v1` (2026-12-31).
+Canonical home: `taiwan-shared-crates` (this file + `spec/` + `scripts/`).
+Adoption template: `taiwan-rust-service-template`. Reference implementations:
+`taiwan-geosecure`, `taiwan-water-hub`, `taiwan-gis-ai`, `taiwan-gov-data-mcp`.
+
+## Why / 目的
+
+56+ repos revamped by hand drift and get missed （漏改）. One spec + one
+machine checker + CI gate replaces per-repo manual audits: adopt once by
+copying snippets/scripts/workflow, then every push proves compliance.
+This saves quota (no re-reading every repo) and makes gaps listable in
+seconds: `for d in ~/projects/*/; do check_unified_spec.py "$d"; done`.
+
+## Applicability / 適用分類
+
+| kind | examples | web UI checks | AI backend |
+|---|---|---|---|
+| web-rust | geosecure, water-hub, most services | required | endpoints required |
+| web-static | Sewage, water-service, reclamation | required | card probes status; failure = `cannot_judge` |
+| rust-cli/mcp | gov-data-mcp, health-watch | N/A (record exception) | per-tool evidence |
+| docs/other | Pages index, template docs | as applicable | N/A |
+
+Permanent exceptions go in the repo's `docs/SPEC-EXCEPTIONS.md` with a
+reason (e.g. no web UI, foreign remote, pinned vendor file). An exception
+is explicit; silence is a miss.
+
+## Required / 必備項目
+
+1. **Governance docs**: `AGENTS.md`, `llms.txt`, `ARCHITECTURE.md`,
+   `CONTRIBUTING.md`, `ROADMAP.md`, `LICENSE` (MIT), `SECURITY.md`,
+   `README.md` (zh-TW + English first screen), `README.ja/ko/fr/de.md`
+   (summary stubs allowed, labelled as such — never claim full translation).
+2. **Compliance file**: `docs/SPEC-COMPLIANCE.md` stating spec version,
+   kind, what is implemented, known limits (legacy
+   `docs/FLAGSHIP-PARITY.md` accepted during migration).
+3. **Theme** (`hh-theme-v1`, see `docs/UI-THEME.md`): Primer tokens +
+   Linear type/radius, day/night toggle, `localStorage["hhhuang-theme"]`,
+   follows system until the user chooses, no CDN, additive only — the
+   original layout and operations must not change. Map tiles/canvas/
+   status colours keep their colours; never claim full-page dark.
+4. **i18n** (`hh-i18n-v1`): six-language switcher zh-TW/en/ja/ko/fr/de
+   (`?lang=` + `localStorage["hhhuang-lang6"]`). Partial translation is
+   allowed only when labelled in-page; untranslated text stays zh-TW/en.
+5. **AI card** (`hh-ai-v1`): local-AI status card with start/stop/refresh.
+   Start/stop toggles only this service's AI gate — never the shared
+   Ollama daemon. Local model first; confidence < 0.80 or complex tasks
+   may consider cloud; confidential/personal/unknown-sensitivity data
+   never escalates; no cloud key = `cannot_judge`, never fabricated;
+   high risk requires human confirmation; AI output needs expert final
+   judgement. Load/temperature guard: >=85C smaller model + cloud off,
+   >=90C inference deferred + no cloud escalation; unreadable
+   load/temperature = `cannot_judge`, never "idle/safe".
+6. **Evidence labels**: `observed / satellite / model / registry /
+   statistics / cannot_judge` on data outputs; `cannot_judge` never
+   means safe/good/zero. PMTiles/GeoParquet/STAC only where real geometry
+   exists — otherwise `cannot_judge`, never an empty/fabricated file.
+7. **Header rules**: no header logo; page title/h1/header must not contain
+   「水務局」「桃園市政府」「桃園市」 (body content and data-source
+   attribution are content, not header, and stay).
+8. **CI**: `ci.yml`, RustSec `audit.yml` (Rust repos), and
+   `spec-check.yml` running `scripts/check_unified_spec.py .`
+   (stdlib only, 5-minute timeout). Recommended: SBOM + OpenSSF
+   Scorecard workflows, `docs/screenshot.png` (real capture only),
+   offline behaviour documented in README.
+
+## Adoption / 套用步驟（每套約 10 分鐘，多為複製）
+
+1. Copy from template: `scripts/check_unified_spec.py`,
+   `.github/workflows/spec-check.yml`; snippets from
+   `taiwan-shared-crates/spec/snippets/` (theme / i18n / AI card).
+2. Paste snippets additively; do not restructure the existing page.
+3. Write `docs/SPEC-COMPLIANCE.md` (+ `SPEC-EXCEPTIONS.md` if needed).
+4. Run the checker locally; fix FAILs or record exceptions. Build/test
+   sequentially at low parallelism (temperature guard applies to us too:
+   pause builds >=85C). Screenshot after visible changes.
+5. Commit/push only after Frank confirms; exclude `.bak`, pinned vendor
+   files and other pre-existing dirty files unless he decides otherwise.
+
+## Versioning / 版本
+
+Markers in pages (`hh-theme-v1`, `hh-i18n-v1`, `hh-ai-v1`, `hh-spec-v1`)
+identify the adopted revision. The checker also accepts legacy
+equivalents (`themeToggle`, `/api/ai/status`, six-lang option values) so
+already-revamped repos are not false-flagged. Bump to `hh-spec-v2` only
+with a checker update + migration note here; repos migrate at their next
+revamp, not in a flag-day rewrite.
