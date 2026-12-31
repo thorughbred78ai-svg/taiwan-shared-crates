@@ -1,0 +1,11 @@
+{
+ "@iot.id": 1,
+ "phenomenonTime": "2026-01-01T00:00:00Z",
+ "result": null,
+ "resultQuality": "cannot_judge",
+ "Datastream": {
+  "unitOfMeasurement": {
+   "symbol": "m"
+  }
+ }
+}

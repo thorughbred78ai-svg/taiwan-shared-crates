@@ -1,0 +1,27 @@
+{
+ "type": "Collection",
+ "stac_version": "1.0.0",
+ "id": "synthetic",
+ "license": "MIT",
+ "extent": {
+  "spatial": {
+   "bbox": [
+    [
+     120,
+     21,
+     122,
+     26
+    ]
+   ]
+  },
+  "temporal": {
+   "interval": [
+    [
+     null,
+     null
+    ]
+   ]
+  }
+ },
+ "links": []
+}

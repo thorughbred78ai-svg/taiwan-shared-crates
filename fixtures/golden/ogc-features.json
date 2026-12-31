@@ -1,0 +1,12 @@
+{
+ "type": "FeatureCollection",
+ "features": [],
+ "links": [
+  {
+   "rel": "self",
+   "href": "/collections/x/items",
+   "type": "application/geo+json"
+  }
+ ],
+ "numberMatched": 0
+}

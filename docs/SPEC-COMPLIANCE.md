@@ -9,3 +9,5 @@
 Creator: HHHuang. License: MIT.
 - v2: international-first mapping, deploy_check.py, migration window (new items WARN).
 - A11y target: WCAG 2.2 AA (documented target, not a conformance claim).
+
+Golden data: see docs/GOLDEN-DATA.md; run scripts/validate_golden.py.
