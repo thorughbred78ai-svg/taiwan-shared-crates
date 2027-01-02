@@ -75,3 +75,5 @@ workspace，與 `ai-guardrails` 並列（共用本 crate 的
 （GeoSecure `geo-ai`、taiwan-gis-ai、classify-fb、log-patrol、
 語音 router）未更動，畫面／使用端確認仍待進行。批次 1 獨立
 目錄保留為原始來源。
+
+> Renamed from `ai-router` to `hh-ai-router` for crates.io publication (name collision); library crate name remains `ai_router`.

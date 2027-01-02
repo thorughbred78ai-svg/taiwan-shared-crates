@@ -53,3 +53,5 @@ cargo audit
 - 六語：ja/ko/fr/de 為摘要存根（部分翻譯，如實標示），全文以 README.md 為準。
 - 離線：函式庫離線可用；消費端 CDN/圖磚/上游資料需連網。
 - MIT · HHHuang。無密鑰、無個資。
+
+> crates.io note (2027-01-02): tw-data-utils, ogc-features, service-core, ai-router and ai-guardrails are published on crates.io as hh-tw-data-utils, hh-ogc-features, hh-service-core, hh-ai-router and hh-ai-guardrails (name collisions); library crate names are unchanged, existing consumers migrate at their next revision.

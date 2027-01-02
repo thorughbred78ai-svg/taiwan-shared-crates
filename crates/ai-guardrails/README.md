@@ -56,3 +56,5 @@ AI 護欄（批次 2），供台灣公開 MIT Rust 服務系列共用。
 cargo test -p ai-guardrails
 cargo run -p ai-guardrails --example guardrails_demo   # offline, synthetic inputs
 ```
+
+> Renamed from `ai-guardrails` to `hh-ai-guardrails` for crates.io publication (name collision); library crate name remains `ai_guardrails`.

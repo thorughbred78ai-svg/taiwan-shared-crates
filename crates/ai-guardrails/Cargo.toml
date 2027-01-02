@@ -1,13 +1,21 @@
 [package]
-name = "ai-guardrails"
+name = "hh-ai-guardrails"
 version = "0.1.0"
 edition.workspace = true
 license.workspace = true
 authors.workspace = true
 description = "AI guardrails: secret/PII redaction, prompt-injection detection, deny-by-default tool permissions, eval cases, prompt semver/hash registry (cannot_judge, confidential never cloud) / AI 護欄：遮蔽、注入偵測、工具權限、評測集、prompt 版本管理"
+repository = "https://github.com/thorughbred78ai-svg/taiwan-shared-crates"
+homepage = "https://thorughbred78ai-svg.github.io/"
+readme = "README.md"
+keywords = ["ai", "guardrails", "pii", "security", "taiwan"]
+categories = ["algorithms", "text-processing"]
+
+[lib]
+name = "ai_guardrails"
 
 [dependencies]
-ai-router = { path = "../ai-router" }
+ai-router = { package = "hh-ai-router", version = "0.1.0", path = "../ai-router" }
 serde.workspace = true
 sha2.workspace = true
 

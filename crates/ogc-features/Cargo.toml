@@ -1,10 +1,18 @@
 [package]
-name = "ogc-features"
+name = "hh-ogc-features"
 version = "0.1.0"
 edition.workspace = true
 license.workspace = true
 authors.workspace = true
 description = "OGC API Features core types: collections, GeoJSON features, bbox/pagination queries, landing/conformance JSON builders"
+repository = "https://github.com/thorughbred78ai-svg/taiwan-shared-crates"
+homepage = "https://thorughbred78ai-svg.github.io/"
+readme = "README.md"
+keywords = ["ogc", "geojson", "gis", "geospatial"]
+categories = ["data-structures", "web-programming"]
+
+[lib]
+name = "ogc_features"
 
 [dependencies]
 serde.workspace = true
