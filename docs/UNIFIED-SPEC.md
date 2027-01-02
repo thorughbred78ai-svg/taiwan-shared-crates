@@ -263,3 +263,16 @@ v5-only gaps are WARN during the migration window.
    in `docs/SPEC-COMPLIANCE.md`; silence = missed revamp. Guide +
    record template: `docs/MODEL-BENCHMARK.md`. Performance benchmarks
    (latency/RSS) never substitute for model-validity validation.
+
+
+10. Licence (hh-license-v1, 2027-01-02): new projects default to dual
+    licence MIT OR Apache-2.0 — `LICENSE` (MIT) + `LICENSE-APACHE`
+    (Apache-2.0 full text), Cargo.toml/package.json
+    `license = "MIT OR Apache-2.0"`, README badge/section, CITATION.cff /
+    codemeta.json / .zenodo.json / SBOM / AUDIT synced, CONTRIBUTING
+    contribution-licensing clause (contributions dual-licensed).
+    Upstream-licensed exceptions keep their own licence and are labelled
+    per project, never relabelled: AGPL-3.0-only zh-TW apps (5) stay
+    AGPL-3.0-only; forks keep upstream licence. GitHub licence detection
+    may still display MIT (LICENSE precedence) — repo files and metadata
+    are authoritative. Checker `license:dual` WARN in migration window.

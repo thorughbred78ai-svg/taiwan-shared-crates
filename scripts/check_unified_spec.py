@@ -51,6 +51,14 @@ def main():
         req(f"doc:{f}", has(f))
     for lang in ("ja", "ko", "fr", "de"):
         req(f"readme:{lang}", has(f"README.{lang}.md"), "summary stub ok, labelled")
+    # --- licence (hh-license-v1): dual MIT OR Apache-2.0, AGPL upstream exempt ---
+    lic_meta = read(os.path.join(root, "Cargo.toml")) + read(os.path.join(root, "package.json"))
+    agpl = "AGPL" in read(os.path.join(root, "LICENSE"))[:2000]
+    if agpl:
+        na("license:dual", "AGPL upstream exception, labelled per project")
+    else:
+        rec("license:dual", has("LICENSE-APACHE") and "MIT OR Apache-2.0" in lic_meta,
+            "LICENSE + LICENSE-APACHE, metadata MIT OR Apache-2.0 (hh-license-v1)")
     req("spec:compliance-file",
         has("docs/SPEC-COMPLIANCE.md") or has("docs/FLAGSHIP-PARITY.md"),
         "docs/SPEC-COMPLIANCE.md (or legacy FLAGSHIP-PARITY.md)")
