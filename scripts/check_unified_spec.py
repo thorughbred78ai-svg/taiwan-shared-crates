@@ -53,7 +53,8 @@ def main():
         req(f"readme:{lang}", has(f"README.{lang}.md"), "summary stub ok, labelled")
     # --- licence (hh-license-v1): dual MIT OR Apache-2.0, AGPL upstream exempt ---
     lic_meta = read(os.path.join(root, "Cargo.toml")) + read(os.path.join(root, "package.json"))
-    agpl = "AGPL" in read(os.path.join(root, "LICENSE"))[:2000]
+    lic_head = read(os.path.join(root, "LICENSE"))[:4000]
+    agpl = "AGPL" in lic_head or "AFFERO" in lic_head.upper()
     if agpl:
         na("license:dual", "AGPL upstream exception, labelled per project")
     else:
